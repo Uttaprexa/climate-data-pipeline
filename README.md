@@ -6,9 +6,9 @@ Built to mirror real data engineering workflows used in climate and weather tech
 
 ---
 
-## Projects
+## Project
 
-### Project 1 — Climate Data Pipeline
+### Climate Data Pipeline
 Ingests weather data from two different third-party REST APIs in two different formats (CSV and JSON), applies a full cleaning and validation pipeline, aggregates hourly data into daily summaries, and stores the output as Apache Parquet for downstream analytics.
 
 **What it does step by step:**
@@ -19,7 +19,7 @@ Ingests weather data from two different third-party REST APIs in two different f
 - Validates schema, value ranges, null counts, and duplicate timestamps — fails loudly if any check fails
 - Saves all outputs to Apache Parquet format with file size and row count logging
 
-### Project 4 — Data Quality & Drift Monitoring
+### Data Quality & Drift Monitoring
 An automated watchdog system that runs after every pipeline execution and checks the output data across four dimensions. Saves a statistical baseline on first run and compares every subsequent run against it.
 
 **Four monitoring checks:**
@@ -64,23 +64,26 @@ python3 src/scheduler.py
 ---
 
 ## Project Structure
-climate_pipeline/
-├── src/
-│   ├── ingest.py         fetch hourly weather CSV from Forecast API
-│   ├── ingest_json.py    fetch 10yr climate normals JSON from Climate API
-│   ├── clean.py          clean data and aggregate hourly to daily summaries
-│   ├── validate.py       schema validation range checks null checks
-│   ├── save.py           save validated DataFrames as Apache Parquet
-│   ├── monitor.py        4-check data quality and drift monitoring
-│   └── scheduler.py      runs full pipeline every hour automatically
-├── data/
-│   ├── raw/              raw API responses CSV and JSON gitignored
-│   ├── processed/        cleaned Parquet output files gitignored
-│   └── baseline/         saved baseline stats for drift comparison gitignored
-├── logs/
-│   ├── pipeline.log      operational pipeline log gitignored
-│   └── monitor.log       dedicated data quality alert log gitignored
-└── main.py               single entry point runs the entire pipeline
+
+**src/** — all pipeline source code
+- `ingest.py` — fetches hourly weather data (CSV) from Open-Meteo Forecast API
+- `ingest_json.py` — fetches 10yr climate normals (JSON) from Open-Meteo Climate API
+- `clean.py` — cleans data and aggregates hourly records to daily summaries
+- `validate.py` — schema validation, range checks, null checks, uniqueness
+- `save.py` — saves validated DataFrames as Apache Parquet
+- `monitor.py` — runs 4-check data quality and drift monitoring
+- `scheduler.py` — triggers the full pipeline every hour automatically
+
+**data/** — data storage (gitignored)
+- `raw/` — raw API responses in CSV and JSON format
+- `processed/` — cleaned Parquet output files
+- `baseline/` — saved baseline stats for drift comparison
+
+**logs/** — log files (gitignored)
+- `pipeline.log` — operational pipeline log
+- `monitor.log` — dedicated data quality alert log
+
+**main.py** — single entry point, runs the entire pipeline
 
 ---
 
@@ -115,4 +118,4 @@ JSON is human-readable and trivially parseable in Python. Engineers can inspect 
 
 **Uttapreksha Patel**
 M.S. Electrical and Computer Engineering — Northeastern University (May 2026)
-Concentration: Machine Learning and Computer Vision | GPA: 3.9/4.0
+Concentration: Machine Learning, Computer Vision, and Algorithms | GPA: 3.9/4.0
